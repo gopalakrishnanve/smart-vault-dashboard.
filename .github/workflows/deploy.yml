@@ -37,6 +37,17 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+       - name: Verify build files
+        run: |
+          echo "=== HTML FILE ==="
+          ls -la dist/
+
+          echo "=== JS AND CSS FILES ==="
+          ls -la dist/assets/
+
+          echo "=== HTML REFERENCES ==="
+          cat dist/index.html
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:

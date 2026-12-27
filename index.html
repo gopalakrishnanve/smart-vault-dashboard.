@@ -1,1 +1,14 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Smart Vault R0</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Smart Vault R0</title>
+<script>
+  function showError(msg) {
+    document.addEventListener('DOMContentLoaded', () => {
+      const pre = document.createElement('pre');
+      pre.style.cssText = 'color:red;background:#fff;padding:20px;white-space:pre-wrap';
+      pre.textContent = msg;
+      document.body.prepend(pre);
+    });
+    if (document.readyState !== 'loading') document.dispatchEvent(new Event('DOMContentLoaded'));
+  }
+  window.addEventListener('error', e =>
+    showError(e.message || 'Failed to load: ' + (e.target.src || e.target.href)), true);
+</script></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
